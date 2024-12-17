@@ -1,17 +1,23 @@
 import express, { Request, Response } from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
 import bodyParser from 'body-parser';
 import multer from 'multer';
 import nodemailer from 'nodemailer';
 import path from 'path';
+import { config } from 'dotenv';
+config();
 
-const app = express();
+const api = express();
 const upload = multer({ dest: 'uploads/' });
-const port = 3000;
+const port = process.env.PORT || 3000;
 
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true }));
+api.use(cors()); //För cors på api || https://www.npmjs.com/package/cors (https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)
+api.use(helmet()); //lägger till headers som skyddar api || https://www.npmjs.com/package/helmet
+api.use(bodyParser.json());
+api.use(bodyParser.urlencoded({ extended: true }));
 
-app.post('/send-mail', upload.single('attachment'), async (req: Request, res: Response): Promise<any> => {
+api.post('/send-mail', upload.single('attachment'), async (req: Request, res: Response): Promise<any> => {
   console.debug(req.headers);
   console.debug(req.file);
   console.debug(req.body);
@@ -19,7 +25,7 @@ app.post('/send-mail', upload.single('attachment'), async (req: Request, res: Re
   {
     "mail": "mail.address@gmail.com"
     "title": "my title"
-    "text": "bla bla bla.. yapping"
+    "text": "bla bla bla.. yapiing"
   }
   */
   const { mailAddress, mailSubject, mailBody } = req.body;
@@ -45,10 +51,10 @@ app.post('/send-mail', upload.single('attachment'), async (req: Request, res: Re
     const transporter = nodemailer.createTransport({
       host: 'cyberconsulting.se',
       port: 25, //587
-      secure: true,
+      secure: false,
       auth: {
-        user: 'admin@cyberconsulting.se',
-        pass: 'Test123',
+        user: process.env.USER,
+        pass: process.env.PASS,
       },
       debug: true,
       logger: true,
@@ -78,6 +84,6 @@ app.post('/send-mail', upload.single('attachment'), async (req: Request, res: Re
   }
 });
 
-app.listen(port, () => {
+api.listen(port, () => {
   console.log(`API running on http://localhost:${port}`);
 });
