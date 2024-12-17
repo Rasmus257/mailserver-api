@@ -28,22 +28,24 @@ api.post('/send-mail', upload.single('attachment'), async (req: Request, res: Re
     "text": "bla bla bla.. yapiing"
   }
   */
-  const { mailAddress, mailSubject, mailBody } = req.body;
+  const mailAddress = req.body.mail;
+  const mailSubject = req.body.subject;
+  const mailBody = req.body.text;
 
   switch (true) {
-    case !req.body.mail:
+    case !mailAddress:
       res.status(400).send('Missing mail address');
       return;
-    case !req.body.subject:
+    case !mailSubject:
       res.status(400).send('Missing email subject');
       return;
-    case !req.body.text:
+    case !mailBody:
       res.status(400).send('Missing email text');
       return;
   }
-  console.log(req.body.mail);
-  console.log(req.body.subject);
-  console.log(req.body.text);
+  // console.debug(mailAddress, req.body.mail);
+  // console.debug(mailSubject, req.body.subject);
+  // console.debug(mailBody, req.body.text);
 
   const attachment: any = req.file;
 
