@@ -87,5 +87,5 @@ api.post('/send-mail', upload.single('attachment'), async (req: Request, res: Re
 });
 
 api.listen(port, () => {
-  console.log(`API running on http://localhost:${port}`);
+  console.log(`API up and running on port:${port}`);
 });
