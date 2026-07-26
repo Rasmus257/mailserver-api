@@ -1,3 +1,4 @@
 @ECHO OFF
 
-curl -X POST -F "mailAddress=git.rdimo@gmail.com" -F "mailTitle=ok" -F "mailBody=ja" -F "attachment=C:\Users\rasmus.nyblomberg\Desktop\Mailserver-API\test\requirements.txt" http://localhost:3000/send-mail
+REM Run from this test/ folder so the attachment path resolves.
+curl -X POST -F "mail=test@example.com" -F "subject=ok" -F "text=This is a test mail." -F "attachment=@requirements.txt" http://localhost:3000/send-mail
